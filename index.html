@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARKIRON — Dark Art Gym Apparel</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --deep: #0e0e0e;
+    --card: #141414;
+    --border: #222222;
+    --red: #c0392b;
+    --red-bright: #e74c3c;
+    --white: #f0ece6;
+    --grey: #6b6b6b;
+    --light: #a8a8a8;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'Barlow Condensed', sans-serif;
+    --font-text: 'Barlow', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--red);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform .15s ease;
+    mix-blend-mode: normal;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(192,57,43,0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all .08s ease;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9990;
+    opacity: .6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    height: 64px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: var(--white);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--light);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-right { display: flex; align-items: center; gap: 20px; }
+  .cart-btn {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--white);
+    border: none;
+    padding: 8px 20px;
+    cursor: none;
+    transition: background .2s;
+  }
+  .cart-btn:hover { background: var(--red); color: var(--white); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 40px 80px;
+    position: relative;
+    overflow: hidden;
+    padding-top: 64px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(192,57,43,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(192,57,43,0.05) 0%, transparent 60%),
+      var(--black);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 30%, black 70%, transparent 100%);
+  }
+  .hero-eyebrow {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+    position: relative;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 40px; height: 1px;
+    background: var(--red);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 12vw, 160px);
+    line-height: .9;
+    letter-spacing: 2px;
+    color: var(--white);
+    position: relative;
+    margin-bottom: 32px;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: var(--red);
+    display: block;
+  }
+  .hero-title .outline {
+    -webkit-text-stroke: 1px rgba(240,236,230,0.2);
+    color: transparent;
+    display: block;
+  }
+  .hero-sub {
+    font-family: var(--font-text);
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--grey);
+    max-width: 420px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .hero-ctas { display: flex; gap: 16px; align-items: center; position: relative; }
+  .btn-primary {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--white);
+    border: none;
+    padding: 16px 40px;
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: all .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--red);
+    transform: translateX(-101%);
+    transition: transform .3s ease;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-primary:hover span { color: var(--white); }
+  .btn-ghost {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--light);
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 16px 40px;
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: all .2s;
+  }
+  .btn-ghost:hover { border-color: var(--white); color: var(--white); }
+
+  /* Scroll indicator */
+  .scroll-ind {
+    position: absolute;
+    right: 40px;
+    bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--grey);
+    writing-mode: vertical-rl;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--red), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: .3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--deep);
+    overflow: hidden;
+    padding: 14px 0;
+  }
+  .marquee-track {
+    display: flex;
+    white-space: nowrap;
+    animation: marqueeRoll 24s linear infinite;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+  @keyframes marqueeRoll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--grey);
+    padding: 0 32px;
+    display: flex; align-items: center; gap: 32px;
+  }
+  .marquee-dot { width: 4px; height: 4px; background: var(--red); border-radius: 50%; }
+
+  /* SECTION BASE */
+  section { padding: 100px 40px; }
+  .section-label {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--red);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 48px;
+  }
+  .section-title span { color: var(--red); }
+
+  /* PRODUCTS */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px;
+  }
+  .product-card {
+    background: var(--card);
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    group: true;
+  }
+  .product-img {
+    width: 100%; aspect-ratio: 3/4;
+    background: var(--deep);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform .4s ease;
+  }
+  .product-card:hover .product-img { transform: scale(1.03); }
+  .product-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 80px;
+    letter-spacing: -2px;
+    color: var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .product-placeholder::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(192,57,43,0.08) 0%, transparent 70%);
+  }
+  /* Tee SVG mockups */
+  .tee-svg { width: 60%; opacity: 0.7; }
+  .product-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(8,8,8,0.8) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity .3s ease;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 24px;
+  }
+  .product-card:hover .product-overlay { opacity: 1; }
+  .overlay-btn {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--white);
+    border: none;
+    padding: 10px 28px;
+    cursor: none;
+    transition: background .2s;
+  }
+  .overlay-btn:hover { background: var(--red); color: var(--white); }
+  .product-info { padding: 20px; }
+  .product-name {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .product-meta { display: flex; justify-content: space-between; align-items: center; }
+  .product-price {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--white);
+  }
+  .product-tag {
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border: 1px solid var(--red);
+    color: var(--red);
+  }
+
+  /* FEATURE STRIP */
+  .features {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 40px;
+  }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+  .feature-item { text-align: center; }
+  .feature-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .feature-title {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .feature-desc {
+    font-family: var(--font-text);
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--grey);
+    line-height: 1.6;
+  }
+
+  /* ABOUT / MANIFESTO */
+  .manifesto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .manifesto-text {}
+  .manifesto-quote {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.1;
+    letter-spacing: 2px;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+  .manifesto-quote span { color: var(--red); }
+  .manifesto-body {
+    font-family: var(--font-text);
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--grey);
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+  .manifesto-visual {
+    position: relative;
+    aspect-ratio: 1;
+    background: var(--deep);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .manifesto-visual::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 30%, rgba(192,57,43,0.15) 0%, transparent 60%);
+  }
+  .big-letter {
+    font-family: var(--font-display);
+    font-size: 280px;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    user-select: none;
+    position: absolute;
+  }
+  .manifesto-badge {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+  .manifesto-badge-num {
+    font-family: var(--font-display);
+    font-size: 80px;
+    color: var(--white);
+    line-height: 1;
+    display: block;
+  }
+  .manifesto-badge-label {
+    font-family: var(--font-body);
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .testi-card {
+    background: var(--card);
+    padding: 32px;
+    border-top: 2px solid transparent;
+    transition: border-color .2s;
+  }
+  .testi-card:hover { border-top-color: var(--red); }
+  .testi-stars {
+    color: var(--red);
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+  }
+  .testi-text {
+    font-family: var(--font-text);
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--light);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .testi-author {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .testi-role {
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--grey);
+    margin-top: 4px;
+  }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .newsletter-inner { max-width: 600px; margin: 0 auto; }
+  .newsletter-title {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 60px);
+    letter-spacing: 3px;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .newsletter-sub {
+    font-family: var(--font-text);
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--grey);
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+  .newsletter-form {
+    display: flex;
+    gap: 0;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .newsletter-input {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-right: none;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 14px;
+    letter-spacing: 1px;
+    padding: 16px 20px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .newsletter-input::placeholder { color: var(--grey); }
+  .newsletter-input:focus { border-color: var(--red); }
+  .newsletter-btn {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--white);
+    border: 1px solid var(--white);
+    padding: 16px 28px;
+    cursor: none;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .newsletter-btn:hover { background: var(--red); border-color: var(--red); color: var(--white); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    padding: 60px 40px 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand-name {
+    font-family: var(--font-display);
+    font-size: 36px;
+    letter-spacing: 4px;
+    color: var(--white);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .footer-brand-name span { color: var(--red); }
+  .footer-brand-desc {
+    font-family: var(--font-text);
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--grey);
+    line-height: 1.7;
+    max-width: 280px;
+  }
+  .footer-col-title {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a {
+    font-family: var(--font-text);
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 32px;
+  }
+  .footer-copy {
+    font-family: var(--font-body);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--grey);
+  }
+  .footer-socials { display: flex; gap: 20px; }
+  .footer-socials a {
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .footer-socials a:hover { color: var(--red); }
+
+  /* ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 20px; }
+    .hero { padding: 80px 20px 60px; }
+    .manifesto { grid-template-columns: 1fr; gap: 40px; }
+    .features-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-input { border-right: 1px solid var(--border); border-bottom: none; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .scroll-ind { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">DARK<span>IRON</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#about">Story</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#newsletter">Drop List</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn">Cart (0)</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow reveal">Dark art gym apparel — limited drops</div>
+  <h1 class="hero-title reveal">
+    <span class="outline">FORGE</span>
+    <em>YOUR</em>
+    LEGEND
+  </h1>
+  <p class="hero-sub reveal">Wearable dark art for those who train in silence and let results scream. Every piece is a statement. Every design, a battle scar.</p>
+  <div class="hero-ctas reveal">
+    <a href="#products" class="btn-primary"><span>Shop the Drop</span></a>
+    <a href="#about" class="btn-ghost">Our Story</a>
+  </div>
+  <div class="scroll-ind">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Dark Art Apparel <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Gym Culture <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Print On Demand <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Limited Drops <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Free Shipping Over $60 <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Unique Designs <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Dark Art Apparel <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Gym Culture <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Print On Demand <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Limited Drops <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Free Shipping Over $60 <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Unique Designs <span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-label reveal">The Collection</div>
+  <h2 class="section-title reveal">Latest <span>Drops</span></h2>
+  <div class="products-grid">
+
+    <!-- Product 1 -->
+    <div class="product-card reveal">
+      <div class="product-img">
+        <div class="product-placeholder">
+          <svg class="tee-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 20 L20 60 L50 70 L50 200 L150 200 L150 70 L180 60 L140 20 L120 40 C110 50 90 50 80 40 Z" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+            <!-- Snake design on tee -->
+            <path d="M80 80 Q100 70 110 90 Q120 110 100 120 Q80 130 90 150 Q100 165 115 155" stroke="#c0392b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <circle cx="80" cy="78" r="4" fill="#c0392b"/>
+            <!-- Rose -->
+            <circle cx="115" cy="153" r="8" stroke="#6b6b6b" stroke-width="1.5" fill="none"/>
+            <path d="M109 153 Q115 145 121 153 Q115 161 109 153Z" fill="#333"/>
+          </svg>
+        </div>
+        <div class="product-overlay">
+          <button class="overlay-btn">Quick Add</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Serpent Rising Tee</div>
+        <div class="product-meta">
+          <div class="product-price">$29</div>
+          <div class="product-tag">New Drop</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card reveal">
+      <div class="product-img">
+        <div class="product-placeholder">
+          <svg class="tee-svg" viewBox="0 0 200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Hoodie shape -->
+            <path d="M60 30 L20 80 L50 90 L50 240 L150 240 L150 90 L180 80 L140 30 Q120 20 100 25 Q80 20 60 30Z" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+            <!-- Hood -->
+            <path d="M70 30 Q100 10 130 30 Q120 50 100 55 Q80 50 70 30Z" fill="#141414" stroke="#333" stroke-width="1"/>
+            <!-- Skull -->
+            <ellipse cx="100" cy="130" rx="22" ry="20" stroke="#555" stroke-width="1.5" fill="none"/>
+            <circle cx="92" cy="132" r="5" fill="#c0392b"/>
+            <circle cx="108" cy="132" r="5" fill="#c0392b"/>
+            <path d="M90 148 L100 148 L110 148" stroke="#555" stroke-width="1.5"/>
+            <!-- Barbell -->
+            <rect x="70" y="155" width="60" height="6" rx="3" fill="#333"/>
+            <rect x="68" y="150" width="8" height="16" rx="2" fill="#444"/>
+            <rect x="124" y="150" width="8" height="16" rx="2" fill="#444"/>
+          </svg>
+        </div>
+        <div class="product-overlay">
+          <button class="overlay-btn">Quick Add</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Skull & Iron Hoodie</div>
+        <div class="product-meta">
+          <div class="product-price">$54</div>
+          <div class="product-tag">Bestseller</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card reveal">
+      <div class="product-img">
+        <div class="product-placeholder">
+          <svg class="tee-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 20 L20 60 L50 70 L50 200 L150 200 L150 70 L180 60 L140 20 L120 40 C110 50 90 50 80 40 Z" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+            <!-- Wolf geometric -->
+            <polygon points="100,65 115,85 130,75 125,95 140,95 115,120 105,110 100,125 95,110 85,120 60,95 75,95 70,75 85,85" stroke="#888" stroke-width="1.2" fill="none"/>
+            <circle cx="92" cy="88" r="3" fill="#c0392b"/>
+            <circle cx="108" cy="88" r="3" fill="#c0392b"/>
+            <!-- Mountain base -->
+            <path d="M70 145 L85 125 L100 140 L115 120 L130 145Z" stroke="#444" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+        <div class="product-overlay">
+          <button class="overlay-btn">Quick Add</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Alpha Wolf Tee</div>
+        <div class="product-meta">
+          <div class="product-price">$29</div>
+          <div class="product-tag">Trending</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card reveal">
+      <div class="product-img">
+        <div class="product-placeholder">
+          <svg class="tee-svg" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 20 L20 60 L50 70 L50 200 L150 200 L150 70 L180 60 L140 20 L120 40 C110 50 90 50 80 40 Z" fill="#1a1a1a" stroke="#333" stroke-width="1.5"/>
+            <!-- Angel wings -->
+            <path d="M100 100 Q75 85 65 100 Q60 115 75 112 Q65 125 75 128 Q68 140 82 135 L100 125Z" stroke="#555" stroke-width="1.2" fill="none"/>
+            <path d="M100 100 Q125 85 135 100 Q140 115 125 112 Q135 125 125 128 Q132 140 118 135 L100 125Z" stroke="#555" stroke-width="1.2" fill="none"/>
+            <!-- Cross / barbell center -->
+            <rect x="95" y="95" width="10" height="35" rx="2" fill="#c0392b" opacity="0.8"/>
+            <rect x="85" y="108" width="30" height="8" rx="2" fill="#c0392b" opacity="0.8"/>
+          </svg>
+        </div>
+        <div class="product-overlay">
+          <button class="overlay-btn">Quick Add</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">Dark Angel Tee</div>
+        <div class="product-meta">
+          <div class="product-price">$29</div>
+          <div class="product-tag">Limited</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="features-grid">
+    <div class="feature-item reveal">
+      <span class="feature-icon">🖤</span>
+      <div class="feature-title">Premium Print</div>
+      <p class="feature-desc">DTG printing on Bella+Canvas. Colors that survive a thousand washes.</p>
+    </div>
+    <div class="feature-item reveal">
+      <span class="feature-icon">🐺</span>
+      <div class="feature-title">Original Art</div>
+      <p class="feature-desc">Every design is unique. No reseller packs. No templates. Yours only.</p>
+    </div>
+    <div class="feature-item reveal">
+      <span class="feature-icon">📦</span>
+      <div class="feature-title">Free Shipping</div>
+      <p class="feature-desc">Free worldwide shipping on all orders over $60. No codes needed.</p>
+    </div>
+    <div class="feature-item reveal">
+      <span class="feature-icon">🔄</span>
+      <div class="feature-title">Easy Returns</div>
+      <p class="feature-desc">30-day no-questions returns. If it doesn't fit the legend, we fix it.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section id="about">
+  <div class="manifesto">
+    <div class="manifesto-text reveal">
+      <div class="section-label">The Story</div>
+      <h2 class="manifesto-quote">Built for the ones who <span>embrace the dark</span> to find the light.</h2>
+      <p class="manifesto-body">DARKIRON was born in the basement gym. Where the iron is cold, the music is heavy, and the only thing louder than the weights is the silence in your head. We make art for that moment. For the 5am lifter. For the obsessed. For the ones who see beauty in discipline and power in darkness.</p>
+      <a href="#products" class="btn-primary"><span>Shop Now</span></a>
+    </div>
+    <div class="manifesto-visual reveal">
+      <div class="big-letter">D</div>
+      <div class="manifesto-badge">
+        <span class="manifesto-badge-num">100%</span>
+        <span class="manifesto-badge-label">Original Dark Art</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" style="background: var(--deep); border-top: 1px solid var(--border);">
+  <div class="section-label reveal">Social Proof</div>
+  <h2 class="section-title reveal">What the <span>Iron Tribe</span> Says</h2>
+  <div class="testimonials-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Got the Serpent Rising tee and I've had 12 people ask me where it's from in one week. The print quality is insane — still looks fresh after 20 washes."</p>
+      <div class="testi-author">Marcus T.</div>
+      <div class="testi-role">Powerlifter · 4 purchases</div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Finally gym wear that actually looks like art. The dark aesthetic is exactly what I've been looking for. Ordered 3 hoodies in different designs."</p>
+      <div class="testi-author">Aisha R.</div>
+      <div class="testi-role">CrossFit athlete · 7 purchases</div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Shipped faster than expected, packaging was clean, and the design looks even better in person. This is my new go-to brand."</p>
+      <div class="testi-author">Dev K.</div>
+      <div class="testi-role">Bodybuilder · 2 purchases</div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter" class="newsletter">
+  <div class="newsletter-inner">
+    <div class="section-label reveal" style="justify-content: center;">Drop Alerts</div>
+    <h2 class="newsletter-title reveal">JOIN THE<br>DROP LIST</h2>
+    <p class="newsletter-sub reveal">New designs drop every two weeks. Get early access, 15% off your first order, and exclusive designs never sold in the main store.</p>
+    <div class="newsletter-form reveal">
+      <input class="newsletter-input" type="email" placeholder="your@email.com">
+      <button class="newsletter-btn">Join</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">DARK<span>IRON</span></div>
+      <p class="footer-brand-desc">Dark art gym apparel for the obsessed. Built in the basement. Worn on the platform.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Shop</div>
+      <ul class="footer-links">
+        <li><a href="#">New Drops</a></li>
+        <li><a href="#">Tees</a></li>
+        <li><a href="#">Hoodies</a></li>
+        <li><a href="#">Accessories</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Info</div>
+      <ul class="footer-links">
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Sizing Guide</a></li>
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Connect</div>
+      <ul class="footer-links">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Pinterest</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 DARKIRON. All rights reserved.</div>
+    <div class="footer-socials">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">Pinterest</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 5 + 'px';
+    cursor.style.top = my - 5 + 'px';
+  });
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 18 + 'px';
+    ring.style.top = ry - 18 + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(2.5)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Cart button
+  let cartCount = 0;
+  document.querySelectorAll('.overlay-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cartCount++;
+      document.querySelector('.cart-btn').textContent = `Cart (${cartCount})`;
+    });
+  });
+</script>
+</body>
+</html>
